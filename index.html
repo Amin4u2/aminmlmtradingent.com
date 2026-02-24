@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AMIN MLM TRADING ENT | Group of Companies</title>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary-orange: #FF7F2A;
@@ -14,14 +14,13 @@
             --accent-gold: #FFB84D;
             --muted-gray: #6b6b6b;
             --green-accent: #28a745;
+            /* Software brand colors */
+            --rl-green: #22c55e;
+            --sp-blue: #3b82f6;
+            --fs-amber: #f59e0b;
+            --tech-purple: #8b5cf6;
         }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'DM Sans', sans-serif;
             background: var(--deep-black);
@@ -29,915 +28,947 @@
             overflow-x: hidden;
             line-height: 1.6;
         }
+        html { scroll-behavior: smooth; }
 
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* Header/Navigation */
+        /* ── HEADER ─────────────────────────────────────────────── */
         header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            background: rgba(10, 10, 10, 0.95);
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(10,10,10,0.95);
             backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255, 127, 42, 0.2);
+            border-bottom: 1px solid rgba(255,127,42,0.2);
             animation: slideDown 0.8s ease-out;
         }
-
         @keyframes slideDown {
-            from {
-                transform: translateY(-100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
+            from { transform: translateY(-100%); opacity: 0; }
+            to   { transform: translateY(0);    opacity: 1; }
         }
-
         nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.5rem 5%;
-            max-width: 1400px;
-            margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.2rem 5%; max-width: 1400px; margin: 0 auto;
         }
-
         .logo-text {
-            font-family: 'Syne', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 800;
+            font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800;
             background: linear-gradient(135deg, var(--primary-orange), var(--accent-gold));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
             letter-spacing: 1px;
         }
-
-        .nav-links {
-            display: flex;
-            gap: 2.5rem;
-            list-style: none;
-        }
-
+        .nav-links { display: flex; gap: 2.2rem; list-style: none; }
         .nav-links a {
-            color: var(--soft-white);
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            position: relative;
+            color: var(--soft-white); text-decoration: none; font-weight: 500;
+            transition: all 0.3s ease; position: relative; font-size: 0.95rem;
         }
-
         .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--primary-orange);
-            transition: width 0.3s ease;
+            content: ''; position: absolute; bottom: -5px; left: 0;
+            width: 0; height: 2px; background: var(--primary-orange); transition: width 0.3s ease;
         }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: var(--primary-orange); }
 
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary-orange);
-        }
-
-        /* Hero Section */
+        /* ── HERO ───────────────────────────────────────────────── */
         .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-            padding-top: 80px;
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden; padding-top: 80px;
         }
-
         .hero-background {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: 
-                radial-gradient(circle at 20% 50%, rgba(255, 127, 42, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(255, 184, 77, 0.1) 0%, transparent 50%),
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(255,127,42,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,184,77,0.10) 0%, transparent 50%),
                 linear-gradient(180deg, var(--deep-black) 0%, var(--dark-charcoal) 100%);
             z-index: 0;
         }
-
         .hero-content {
-            position: relative;
-            z-index: 1;
-            text-align: center;
-            max-width: 1200px;
-            padding: 0 5%;
-            animation: fadeInUp 1s ease-out;
+            position: relative; z-index: 1; text-align: center;
+            max-width: 1200px; padding: 0 5%; animation: fadeInUp 1s ease-out;
         }
-
         @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(40px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(40px); }
+            to   { opacity: 1; transform: translateY(0); }
         }
-
         .hero h1 {
             font-family: 'Syne', sans-serif;
             font-size: clamp(2.5rem, 8vw, 5.5rem);
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
+            font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem;
             background: linear-gradient(135deg, var(--soft-white) 0%, var(--primary-orange) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
             animation: fadeInUp 1s ease-out 0.2s backwards;
         }
-
         .hero-subtitle {
-            font-size: clamp(1.2rem, 3vw, 1.8rem);
-            color: var(--muted-gray);
-            margin-bottom: 3rem;
+            font-size: clamp(1.1rem, 2.5vw, 1.7rem);
+            color: var(--muted-gray); margin-bottom: 3rem;
             animation: fadeInUp 1s ease-out 0.4s backwards;
         }
-
         .cta-group {
-            display: flex;
-            gap: 1.5rem;
-            justify-content: center;
-            flex-wrap: wrap;
+            display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
             animation: fadeInUp 1s ease-out 0.6s backwards;
         }
-
         .cta-btn {
-            padding: 1.2rem 2.5rem;
-            font-size: 1.1rem;
-            font-weight: 600;
-            text-decoration: none;
-            border-radius: 50px;
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
+            padding: 1.1rem 2.2rem; font-size: 1rem; font-weight: 600;
+            text-decoration: none; border-radius: 50px; transition: all 0.4s ease;
+            position: relative; overflow: hidden;
         }
-
         .cta-primary {
             background: linear-gradient(135deg, var(--primary-orange), var(--accent-gold));
             color: var(--deep-black);
-            box-shadow: 0 10px 30px rgba(255, 127, 42, 0.3);
+            box-shadow: 0 10px 30px rgba(255,127,42,0.3);
         }
-
-        .cta-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(255, 127, 42, 0.5);
-        }
-
+        .cta-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(255,127,42,0.5); }
         .cta-secondary {
-            background: transparent;
-            color: var(--soft-white);
-            border: 2px solid var(--primary-orange);
+            background: transparent; color: var(--soft-white); border: 2px solid var(--primary-orange);
         }
+        .cta-secondary:hover { background: var(--primary-orange); color: var(--deep-black); transform: translateY(-3px); }
 
-        .cta-secondary:hover {
-            background: var(--primary-orange);
-            color: var(--deep-black);
-            transform: translateY(-3px);
-        }
-
-        /* Scroll Indicator */
+        /* Scroll indicator */
         .scroll-indicator {
-            position: absolute;
-            bottom: 40px;
-            left: 50%;
-            transform: translateX(-50%);
+            position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
             animation: bounce 2s infinite;
         }
-
         @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% {
-                transform: translateX(-50%) translateY(0);
-            }
-            40% {
-                transform: translateX(-50%) translateY(-10px);
-            }
-            60% {
-                transform: translateX(-50%) translateY(-5px);
-            }
+            0%,20%,50%,80%,100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
         }
-
         .scroll-indicator::before {
-            content: '';
-            display: block;
-            width: 30px;
-            height: 50px;
-            border: 2px solid var(--primary-orange);
-            border-radius: 25px;
-            position: relative;
+            content: ''; display: block; width: 30px; height: 50px;
+            border: 2px solid var(--primary-orange); border-radius: 25px;
         }
-
         .scroll-indicator::after {
-            content: '';
-            display: block;
-            width: 6px;
-            height: 10px;
-            background: var(--primary-orange);
-            border-radius: 3px;
-            position: absolute;
-            top: 10px;
-            left: 50%;
-            transform: translateX(-50%);
+            content: ''; display: block; width: 6px; height: 10px;
+            background: var(--primary-orange); border-radius: 3px;
+            position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
             animation: scrollDot 2s infinite;
         }
-
         @keyframes scrollDot {
-            0% {
-                opacity: 1;
-                transform: translateX(-50%) translateY(0);
-            }
-            100% {
-                opacity: 0;
-                transform: translateX(-50%) translateY(20px);
-            }
+            0%   { opacity: 1; transform: translateX(-50%) translateY(0); }
+            100% { opacity: 0; transform: translateX(-50%) translateY(20px); }
         }
 
-        /* Section Styling */
+        /* ── SECTION SHARED ────────────────────────────────────── */
         .section {
-            padding: 8rem 5%;
-            max-width: 1400px;
-            margin: 0 auto;
-            position: relative;
+            padding: 8rem 5%; max-width: 1400px; margin: 0 auto; position: relative;
+        }
+        .section-header { text-align: center; margin-bottom: 5rem; }
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.8rem);
+            font-weight: 700; margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--soft-white), var(--primary-orange));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .section-description {
+            font-size: 1.15rem; color: var(--muted-gray); max-width: 700px; margin: 0 auto;
         }
 
-        .section-header {
-            text-align: center;
+        /* ── BUSINESSES GRID ───────────────────────────────────── */
+        .business-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 2.5rem; margin-top: 4rem;
+        }
+        .business-card {
+            background: linear-gradient(135deg, rgba(26,26,26,0.8), rgba(26,26,26,0.4));
+            border: 1px solid rgba(255,127,42,0.2); border-radius: 20px; padding: 2.5rem;
+            transition: all 0.5s ease; position: relative; overflow: hidden;
+        }
+        .business-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--primary-orange), var(--accent-gold));
+            transform: scaleX(0); transform-origin: left; transition: transform 0.5s ease;
+        }
+        .business-card:hover::before { transform: scaleX(1); }
+        .business-card:hover {
+            transform: translateY(-10px); border-color: var(--primary-orange);
+            box-shadow: 0 20px 60px rgba(255,127,42,0.2);
+        }
+        .business-icon {
+            font-size: 3rem; margin-bottom: 1.5rem; display: inline-block;
+            transition: transform 0.5s ease;
+        }
+        .business-card:hover .business-icon { transform: scale(1.1) rotate(5deg); }
+        .business-card h3 {
+            font-family: 'Syne', sans-serif; font-size: 1.6rem;
+            font-weight: 700; margin-bottom: 1rem; color: var(--primary-orange);
+        }
+        .business-card p { color: var(--muted-gray); margin-bottom: 2rem; line-height: 1.8; }
+        .business-link {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            color: var(--soft-white); text-decoration: none; font-weight: 600; transition: all 0.3s ease;
+        }
+        .business-link:hover { color: var(--primary-orange); gap: 1rem; }
+
+        /* ── SOFTWARE SECTION ──────────────────────────────────── */
+        .software-section {
+            background: linear-gradient(180deg, var(--deep-black) 0%, #0d0d1a 50%, var(--deep-black) 100%);
+            padding: 8rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .software-section::before {
+            content: '';
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(circle at 10% 30%, rgba(139,92,246,0.08) 0%, transparent 50%),
+                radial-gradient(circle at 90% 70%, rgba(59,130,246,0.06) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* Grid pattern overlay */
+        .software-section::after {
+            content: '';
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(255,127,42,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,127,42,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+
+        .software-inner {
+            max-width: 1400px; margin: 0 auto; padding: 0 5%;
+            position: relative; z-index: 1;
+        }
+
+        .software-eyebrow {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(139,92,246,0.12); border: 1px solid rgba(139,92,246,0.3);
+            border-radius: 50px; padding: 6px 18px; font-size: 0.8rem;
+            letter-spacing: 3px; text-transform: uppercase; color: #a78bfa;
+            font-family: 'DM Mono', monospace; margin-bottom: 1.5rem;
+        }
+        .software-eyebrow::before {
+            content: ''; width: 8px; height: 8px; border-radius: 50%;
+            background: #a78bfa; animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%,100% { opacity: 1; transform: scale(1); }
+            50%      { opacity: 0.4; transform: scale(0.7); }
+        }
+
+        .software-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800; line-height: 1.05; margin-bottom: 1.5rem;
+        }
+        .software-title span {
+            background: linear-gradient(135deg, #a78bfa 0%, #60a5fa 50%, var(--primary-orange) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+
+        .software-lead {
+            font-size: 1.2rem; color: var(--muted-gray); max-width: 700px; line-height: 1.8;
             margin-bottom: 5rem;
         }
 
-        .section-title {
-            font-family: 'Syne', sans-serif;
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            font-weight: 700;
-            margin-bottom: 1rem;
-            background: linear-gradient(135deg, var(--soft-white), var(--primary-orange));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
+        /* App Cards */
+        .app-cards { display: flex; flex-direction: column; gap: 3rem; }
 
-        .section-description {
-            font-size: 1.2rem;
-            color: var(--muted-gray);
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        /* Business Cards */
-        .business-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 3rem;
-            margin-top: 4rem;
-        }
-
-        .business-card {
-            background: linear-gradient(135deg, rgba(26, 26, 26, 0.8), rgba(26, 26, 26, 0.4));
-            border: 1px solid rgba(255, 127, 42, 0.2);
-            border-radius: 20px;
-            padding: 3rem;
+        .app-card {
+            background: rgba(15,15,25,0.8);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 24px; padding: 0; overflow: hidden;
             transition: all 0.5s ease;
-            position: relative;
-            overflow: hidden;
+            display: grid; grid-template-columns: 1fr 1fr;
+        }
+        .app-card:hover {
+            border-color: rgba(255,255,255,0.12);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+            transform: translateY(-4px);
+        }
+        .app-card.reverse { direction: rtl; }
+        .app-card.reverse > * { direction: ltr; }
+
+        .app-card-visual {
+            position: relative; overflow: hidden; min-height: 360px;
+        }
+        .app-card-info {
+            padding: 3.5rem; display: flex; flex-direction: column; justify-content: center;
         }
 
-        .business-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 5px;
-            background: linear-gradient(90deg, var(--primary-orange), var(--accent-gold));
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.5s ease;
+        /* RentLedger */
+        .app-rl .app-card-visual {
+            background: linear-gradient(135deg, #0d1117 0%, #0a1f12 100%);
         }
+        .app-rl { border-color: rgba(34,197,94,0.15); }
+        .app-rl:hover { border-color: rgba(34,197,94,0.3); box-shadow: 0 30px 80px rgba(34,197,94,0.08); }
 
-        .business-card:hover::before {
-            transform: scaleX(1);
+        /* StorePOS */
+        .app-sp .app-card-visual {
+            background: linear-gradient(135deg, #0d1117 0%, #0a0f25 100%);
         }
+        .app-sp { border-color: rgba(59,130,246,0.15); }
+        .app-sp:hover { border-color: rgba(59,130,246,0.3); box-shadow: 0 30px 80px rgba(59,130,246,0.08); }
 
-        .business-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--primary-orange);
-            box-shadow: 0 20px 60px rgba(255, 127, 42, 0.2);
+        /* FleetSales */
+        .app-fs .app-card-visual {
+            background: linear-gradient(135deg, #0d1117 0%, #1a150a 100%);
         }
+        .app-fs { border-color: rgba(245,158,11,0.15); }
+        .app-fs:hover { border-color: rgba(245,158,11,0.3); box-shadow: 0 30px 80px rgba(245,158,11,0.08); }
 
-        .business-icon {
-            font-size: 3.5rem;
-            margin-bottom: 1.5rem;
-            display: inline-block;
-            transition: transform 0.5s ease;
-        }
-
-        .business-card:hover .business-icon {
-            transform: scale(1.1) rotate(5deg);
-        }
-
-        .business-card h3 {
-            font-family: 'Syne', sans-serif;
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            color: var(--primary-orange);
-        }
-
-        .business-card p {
-            color: var(--muted-gray);
-            margin-bottom: 2rem;
-            line-height: 1.8;
-        }
-
-        .business-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--soft-white);
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        .business-link:hover {
-            color: var(--primary-orange);
-            gap: 1rem;
-        }
-
-        /* Motors Detailed Section */
-        .motors-detailed {
-            background: linear-gradient(135deg, var(--dark-charcoal), var(--deep-black));
-            padding: 6rem 5%;
-            margin-top: 4rem;
-        }
-
-        .motors-hero {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-
-        .motors-logo {
-            max-width: 600px;
-            width: 100%;
-            height: auto;
-            margin: 0 auto 3rem;
-            display: block;
-            filter: drop-shadow(0 10px 30px rgba(255, 127, 42, 0.3));
-            animation: float 3s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% {
-                transform: translateY(0);
-            }
-            50% {
-                transform: translateY(-10px);
-            }
-        }
-
-        .empowerment-message {
-            background: linear-gradient(135deg, rgba(255, 127, 42, 0.1), rgba(255, 184, 77, 0.05));
-            border: 2px solid var(--primary-orange);
-            border-radius: 20px;
-            padding: 3rem;
-            margin: 4rem auto;
-            max-width: 900px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .empowerment-message::before {
-            content: '💪';
-            font-size: 4rem;
-            position: absolute;
-            top: -20px;
-            left: -20px;
-            opacity: 0.1;
-        }
-
-        .empowerment-message::after {
-            content: '🚀';
-            font-size: 4rem;
-            position: absolute;
-            bottom: -20px;
-            right: -20px;
-            opacity: 0.1;
-        }
-
-        .empowerment-message h3 {
-            font-family: 'Syne', sans-serif;
-            font-size: clamp(1.8rem, 4vw, 2.5rem);
-            color: var(--primary-orange);
-            margin-bottom: 1.5rem;
-        }
-
-        .empowerment-message p {
-            font-size: 1.2rem;
-            line-height: 1.9;
-            color: var(--soft-white);
-            margin-bottom: 1rem;
-        }
-
-        .highlight-text {
-            color: var(--accent-gold);
-            font-weight: 700;
-        }
-
-        /* Vehicle Gallery */
-        .vehicle-gallery {
-            margin: 5rem 0;
-        }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .gallery-item {
-            position: relative;
-            border-radius: 20px;
-            overflow: hidden;
-            aspect-ratio: 4/3;
-            cursor: pointer;
-            transition: all 0.5s ease;
-            border: 2px solid rgba(255, 127, 42, 0.2);
-        }
-
-        .gallery-item:hover {
-            transform: scale(1.05);
-            border-color: var(--primary-orange);
-            box-shadow: 0 15px 40px rgba(255, 127, 42, 0.4);
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .gallery-item:hover img {
-            transform: scale(1.1);
-        }
-
-        .gallery-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
-            padding: 2rem 1.5rem;
-            transform: translateY(100%);
-            transition: transform 0.5s ease;
-        }
-
-        .gallery-item:hover .gallery-overlay {
-            transform: translateY(0);
-        }
-
-        .gallery-overlay h4 {
-            font-family: 'Syne', sans-serif;
-            color: var(--primary-orange);
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .gallery-overlay p {
-            color: var(--soft-white);
-            font-size: 0.95rem;
-        }
-
-        /* Features Grid */
-        .features-section {
-            margin: 5rem 0;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .feature-card {
-            background: linear-gradient(135deg, rgba(255, 127, 42, 0.1), rgba(255, 184, 77, 0.05));
-            border: 1px solid rgba(255, 127, 42, 0.3);
-            border-radius: 15px;
-            padding: 2.5rem;
-            text-align: center;
-            transition: all 0.4s ease;
-        }
-
-        .feature-card:hover {
-            background: rgba(255, 127, 42, 0.15);
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(255, 127, 42, 0.2);
-        }
-
-        .feature-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            display: block;
-        }
-
-        .feature-card h4 {
-            font-family: 'Syne', sans-serif;
-            font-size: 1.3rem;
-            color: var(--primary-orange);
-            margin-bottom: 1rem;
-        }
-
-        .feature-card p {
-            color: var(--muted-gray);
-            line-height: 1.7;
-        }
-
-        /* Work and Pay System */
-        .work-pay-system {
-            background: linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(40, 167, 69, 0.05));
-            border: 2px solid var(--green-accent);
-            border-radius: 20px;
-            padding: 4rem;
-            margin: 5rem 0;
-            position: relative;
-        }
-
-        .work-pay-system::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 5px;
-            background: linear-gradient(90deg, var(--green-accent), var(--primary-orange));
-        }
-
-        .work-pay-title {
-            font-family: 'Syne', sans-serif;
-            font-size: clamp(2rem, 4vw, 3rem);
-            color: var(--green-accent);
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        .work-pay-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 3rem;
-            margin-top: 3rem;
-        }
-
-        .work-pay-step {
-            text-align: center;
+        /* App UI mockup inside visual panel */
+        .app-mockup {
+            position: absolute; inset: 0;
+            display: flex; align-items: center; justify-content: center;
             padding: 2rem;
         }
 
-        .step-number {
-            font-family: 'Syne', sans-serif;
-            font-size: 3rem;
-            font-weight: 800;
-            color: var(--green-accent);
-            margin-bottom: 1rem;
+        .mockup-window {
+            width: 100%; max-width: 320px;
+            background: rgba(13,17,23,0.95);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px; overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+            transform: perspective(800px) rotateY(-8deg) rotateX(2deg);
+            transition: transform 0.5s ease;
+        }
+        .app-card:hover .mockup-window {
+            transform: perspective(800px) rotateY(-2deg) rotateX(0deg);
+        }
+        .app-card.reverse .mockup-window {
+            transform: perspective(800px) rotateY(8deg) rotateX(2deg);
+        }
+        .app-card.reverse:hover .mockup-window {
+            transform: perspective(800px) rotateY(2deg) rotateX(0deg);
         }
 
-        .work-pay-step h4 {
-            font-family: 'Syne', sans-serif;
-            font-size: 1.5rem;
+        .mockup-bar {
+            height: 36px; display: flex; align-items: center; gap: 6px; padding: 0 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .mockup-dot {
+            width: 9px; height: 9px; border-radius: 50%;
+        }
+        .mockup-title {
+            font-family: 'DM Mono', monospace; font-size: 10px;
+            color: rgba(255,255,255,0.3); margin-left: 8px;
+        }
+        .mockup-body { padding: 14px; }
+
+        /* Stat rows inside mockup */
+        .mock-stat-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 8px 10px; border-radius: 8px; margin-bottom: 6px;
+            background: rgba(255,255,255,0.03);
+        }
+        .mock-stat-label { font-size: 10px; color: rgba(255,255,255,0.35); font-family: 'DM Mono', monospace; letter-spacing: 1px; }
+        .mock-stat-val { font-size: 13px; font-weight: 700; font-family: 'DM Mono', monospace; }
+        .mock-bar-wrap { margin: 10px 0 8px; }
+        .mock-bar-track { height: 4px; background: rgba(255,255,255,0.06); border-radius: 2px; overflow: hidden; margin-bottom: 4px; }
+        .mock-bar-fill { height: 100%; border-radius: 2px; }
+        .mock-tag {
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 3px 8px; border-radius: 20px; font-size: 9px;
+            font-weight: 700; letter-spacing: 1px; font-family: 'DM Mono', monospace;
+        }
+        .mock-row-flex { display: flex; gap: 6px; margin-bottom: 6px; }
+        .mock-mini-card {
+            flex: 1; background: rgba(255,255,255,0.03); border-radius: 8px; padding: 8px;
+            font-size: 9px; color: rgba(255,255,255,0.3);
+        }
+        .mock-mini-val { font-size: 14px; font-weight: 700; font-family: 'DM Mono', monospace; margin-top: 2px; }
+        .mock-list-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 10px;
+        }
+        .mock-list-left { color: rgba(255,255,255,0.5); }
+        .mock-list-right { font-family: 'DM Mono', monospace; font-weight: 600; }
+        .mock-receipt { background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px; margin-top: 8px; }
+        .mock-receipt-row { display: flex; justify-content: space-between; font-size: 9px; padding: 2px 0; }
+        .mock-receipt-key { color: rgba(255,255,255,0.3); font-family: 'DM Mono', monospace; }
+        .mock-receipt-val { color: rgba(255,255,255,0.6); font-family: 'DM Mono', monospace; }
+        .mock-btn {
+            width: 100%; padding: 8px; border-radius: 7px; font-size: 10px;
+            font-weight: 700; text-align: center; margin-top: 10px; letter-spacing: 1px;
+            font-family: 'DM Mono', monospace;
+        }
+
+        /* App info panel */
+        .app-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 5px 14px; border-radius: 50px; font-size: 0.75rem;
+            font-family: 'DM Mono', monospace; letter-spacing: 2px; text-transform: uppercase;
+            margin-bottom: 1.2rem; font-weight: 500;
+        }
+        .badge-rl { background: rgba(34,197,94,0.12); color: var(--rl-green); border: 1px solid rgba(34,197,94,0.3); }
+        .badge-sp { background: rgba(59,130,246,0.12); color: var(--sp-blue);  border: 1px solid rgba(59,130,246,0.3); }
+        .badge-fs { background: rgba(245,158,11,0.12); color: var(--fs-amber); border: 1px solid rgba(245,158,11,0.3); }
+
+        .app-name {
+            font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3vw, 2.6rem);
+            font-weight: 800; margin-bottom: 0.4rem;
+        }
+        .app-tagline {
+            font-size: 0.95rem; font-family: 'DM Mono', monospace;
+            color: var(--muted-gray); letter-spacing: 1px; margin-bottom: 1.5rem;
+        }
+        .app-desc { color: rgba(248,248,248,0.65); line-height: 1.85; margin-bottom: 2rem; font-size: 1rem; }
+
+        .app-features { display: flex; flex-direction: column; gap: 8px; margin-bottom: 2rem; }
+        .app-feature {
+            display: flex; align-items: flex-start; gap: 10px;
+            font-size: 0.9rem; color: rgba(248,248,248,0.55);
+        }
+        .app-feature-dot {
+            width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 7px;
+        }
+
+        .app-cta {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 24px; border-radius: 10px; font-size: 0.9rem; font-weight: 700;
+            text-decoration: none; transition: all 0.3s ease; letter-spacing: 0.5px;
+            font-family: 'DM Mono', monospace;
+        }
+        .cta-rl { background: rgba(34,197,94,0.12); color: var(--rl-green); border: 1px solid rgba(34,197,94,0.3); }
+        .cta-rl:hover { background: var(--rl-green); color: #0d1117; transform: translateY(-2px); }
+        .cta-sp { background: rgba(59,130,246,0.12); color: var(--sp-blue); border: 1px solid rgba(59,130,246,0.3); }
+        .cta-sp:hover { background: var(--sp-blue); color: #fff; transform: translateY(-2px); }
+        .cta-fs { background: rgba(245,158,11,0.12); color: var(--fs-amber); border: 1px solid rgba(245,158,11,0.3); }
+        .cta-fs:hover { background: var(--fs-amber); color: #0d1117; transform: translateY(-2px); }
+
+        /* "More coming" strip */
+        .more-coming {
+            margin-top: 5rem; text-align: center;
+            border: 1px solid rgba(255,127,42,0.15);
+            border-radius: 20px; padding: 3rem 2rem;
+            background: rgba(255,127,42,0.03);
+            position: relative; overflow: hidden;
+        }
+        .more-coming::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-orange), var(--tech-purple), transparent);
+        }
+        .more-coming h4 {
+            font-family: 'Syne', sans-serif; font-size: 1.6rem; margin-bottom: 0.8rem;
             color: var(--soft-white);
-            margin-bottom: 1rem;
+        }
+        .more-coming p { color: var(--muted-gray); font-size: 1rem; max-width: 550px; margin: 0 auto; }
+        .coming-pills { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
+        .coming-pill {
+            padding: 6px 16px; border-radius: 50px; font-size: 0.8rem;
+            background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+            color: rgba(255,255,255,0.4); font-family: 'DM Mono', monospace; letter-spacing: 1px;
         }
 
-        .work-pay-step p {
-            color: var(--muted-gray);
-            line-height: 1.8;
+        /* ── MOTORS SECTION ────────────────────────────────────── */
+        .motors-detailed {
+            background: linear-gradient(135deg, var(--dark-charcoal), var(--deep-black));
+            padding: 6rem 5%; margin-top: 0;
         }
-
-        /* Parts & Accessories */
-        .parts-section {
-            margin: 5rem 0;
+        .motors-hero { text-align: center; margin-bottom: 4rem; }
+        .motors-logo {
+            max-width: 500px; width: 100%; height: auto;
+            margin: 0 auto 3rem; display: block;
+            filter: drop-shadow(0 10px 30px rgba(255,127,42,0.3));
+            animation: float 3s ease-in-out infinite;
         }
-
-        .parts-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
+        @keyframes float {
+            0%,100% { transform: translateY(0); }
+            50%      { transform: translateY(-10px); }
         }
+        .empowerment-message {
+            background: linear-gradient(135deg, rgba(255,127,42,0.1), rgba(255,184,77,0.05));
+            border: 2px solid var(--primary-orange); border-radius: 20px;
+            padding: 3rem; margin: 4rem auto; max-width: 900px; text-align: center;
+            position: relative; overflow: hidden;
+        }
+        .empowerment-message h3 {
+            font-family: 'Syne', sans-serif; font-size: clamp(1.8rem,4vw,2.5rem);
+            color: var(--primary-orange); margin-bottom: 1.5rem;
+        }
+        .empowerment-message p { font-size: 1.1rem; line-height: 1.9; color: var(--soft-white); margin-bottom: 1rem; }
+        .highlight-text { color: var(--accent-gold); font-weight: 700; }
 
+        .vehicle-gallery { margin: 5rem 0; }
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+            gap: 2rem; margin-top: 3rem;
+        }
+        .gallery-item {
+            position: relative; border-radius: 20px; overflow: hidden;
+            aspect-ratio: 4/3; cursor: pointer; transition: all 0.5s ease;
+            border: 2px solid rgba(255,127,42,0.2);
+        }
+        .gallery-item:hover { transform: scale(1.05); border-color: var(--primary-orange); box-shadow: 0 15px 40px rgba(255,127,42,0.4); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-overlay {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            padding: 2rem 1.5rem; transform: translateY(100%); transition: transform 0.5s ease;
+        }
+        .gallery-item:hover .gallery-overlay { transform: translateY(0); }
+        .gallery-overlay h4 { font-family: 'Syne', sans-serif; color: var(--primary-orange); font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .gallery-overlay p { color: var(--soft-white); font-size: 0.9rem; }
+
+        .features-section { margin: 5rem 0; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); gap: 2rem; margin-top: 3rem; }
+        .feature-card {
+            background: linear-gradient(135deg, rgba(255,127,42,0.1), rgba(255,184,77,0.05));
+            border: 1px solid rgba(255,127,42,0.3); border-radius: 15px; padding: 2.5rem;
+            text-align: center; transition: all 0.4s ease;
+        }
+        .feature-card:hover { background: rgba(255,127,42,0.15); transform: translateY(-5px); box-shadow: 0 10px 30px rgba(255,127,42,0.2); }
+        .feature-icon { font-size: 3rem; margin-bottom: 1rem; display: block; }
+        .feature-card h4 { font-family: 'Syne', sans-serif; font-size: 1.2rem; color: var(--primary-orange); margin-bottom: 1rem; }
+        .feature-card p { color: var(--muted-gray); line-height: 1.7; }
+
+        .work-pay-system {
+            background: linear-gradient(135deg, rgba(40,167,69,0.1), rgba(40,167,69,0.05));
+            border: 2px solid var(--green-accent); border-radius: 20px; padding: 4rem; margin: 5rem 0;
+            position: relative;
+        }
+        .work-pay-system::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+            background: linear-gradient(90deg, var(--green-accent), var(--primary-orange));
+        }
+        .work-pay-title {
+            font-family: 'Syne', sans-serif; font-size: clamp(2rem,4vw,3rem);
+            color: var(--green-accent); text-align: center; margin-bottom: 2rem;
+        }
+        .work-pay-content { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 3rem; margin-top: 3rem; }
+        .work-pay-step { text-align: center; padding: 1.5rem; }
+        .step-number { font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800; color: var(--green-accent); margin-bottom: 1rem; }
+        .work-pay-step h4 { font-family: 'Syne', sans-serif; font-size: 1.4rem; color: var(--soft-white); margin-bottom: 1rem; }
+        .work-pay-step p { color: var(--muted-gray); line-height: 1.8; }
+
+        .parts-section { margin: 5rem 0; }
+        .parts-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 1.5rem; margin-top: 3rem; }
         .part-item {
-            background: rgba(26, 26, 26, 0.6);
-            border: 1px solid rgba(255, 127, 42, 0.3);
-            border-radius: 15px;
-            padding: 2rem 1.5rem;
-            text-align: center;
-            transition: all 0.3s ease;
+            background: rgba(26,26,26,0.6); border: 1px solid rgba(255,127,42,0.3);
+            border-radius: 15px; padding: 2rem 1.5rem; text-align: center; transition: all 0.3s ease;
         }
+        .part-item:hover { border-color: var(--primary-orange); background: rgba(255,127,42,0.1); transform: scale(1.05); }
+        .part-item span { font-size: 2.2rem; display: block; margin-bottom: 1rem; }
+        .part-item p { color: var(--soft-white); font-weight: 500; font-size: 0.95rem; }
 
-        .part-item:hover {
-            border-color: var(--primary-orange);
-            background: rgba(255, 127, 42, 0.1);
-            transform: scale(1.05);
-        }
-
-        .part-item span {
-            font-size: 2.5rem;
-            display: block;
-            margin-bottom: 1rem;
-        }
-
-        .part-item p {
-            color: var(--soft-white);
-            font-weight: 500;
-        }
-
-        /* Contact Section */
+        /* ── CONTACT ───────────────────────────────────────────── */
         .contact-section {
             background: linear-gradient(135deg, var(--dark-charcoal), var(--deep-black));
-            border-radius: 30px;
-            padding: 5rem 4rem;
-            text-align: center;
-            margin-top: 5rem;
-            border: 2px solid rgba(255, 127, 42, 0.3);
+            border-radius: 30px; padding: 5rem 4rem; text-align: center; margin-top: 5rem;
+            border: 2px solid rgba(255,127,42,0.3);
         }
+        .contact-title { font-family: 'Syne', sans-serif; font-size: clamp(2rem,4vw,3rem); font-weight: 700; margin-bottom: 2rem; color: var(--soft-white); }
+        .contact-info { display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; margin-top: 3rem; }
+        .contact-item { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+        .contact-icon { font-size: 2.5rem; color: var(--primary-orange); }
+        .contact-link { color: var(--soft-white); text-decoration: none; font-size: 1.3rem; font-weight: 600; transition: all 0.3s ease; }
+        .contact-link:hover { color: var(--primary-orange); }
 
-        .contact-title {
-            font-family: 'Syne', sans-serif;
-            font-size: clamp(2rem, 4vw, 3rem);
-            font-weight: 700;
-            margin-bottom: 2rem;
-            color: var(--soft-white);
-        }
-
-        .contact-info {
-            display: flex;
-            justify-content: center;
-            gap: 3rem;
-            flex-wrap: wrap;
-            margin-top: 3rem;
-        }
-
-        .contact-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .contact-icon {
-            font-size: 2.5rem;
-            color: var(--primary-orange);
-        }
-
-        .contact-link {
-            color: var(--soft-white);
-            text-decoration: none;
-            font-size: 1.3rem;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        .contact-link:hover {
-            color: var(--primary-orange);
-            transform: scale(1.1);
-        }
-
-        /* Footer */
+        /* ── FOOTER ────────────────────────────────────────────── */
         footer {
-            padding: 3rem 5%;
-            text-align: center;
-            border-top: 1px solid rgba(255, 127, 42, 0.2);
-            margin-top: 5rem;
+            padding: 3rem 5%; text-align: center;
+            border-top: 1px solid rgba(255,127,42,0.2); margin-top: 5rem;
         }
+        footer p { color: var(--muted-gray); font-size: 0.9rem; }
 
-        footer p {
-            color: var(--muted-gray);
-            font-size: 0.95rem;
+        /* ── MOBILE MENU ───────────────────────────────────────── */
+        .mobile-menu-btn { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 1001; }
+        .mobile-menu-btn span { display: block; width: 25px; height: 3px; background: var(--soft-white); transition: all 0.3s ease; }
+
+        /* ── RESPONSIVE ────────────────────────────────────────── */
+        @media (max-width: 900px) {
+            .app-card { grid-template-columns: 1fr; }
+            .app-card.reverse { direction: ltr; }
+            .app-card-visual { min-height: 260px; }
+            .mockup-window { transform: none !important; max-width: 260px; }
         }
-
-        /* Mobile Menu */
-        .mobile-menu-btn {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-            z-index: 1001;
-        }
-
-        .mobile-menu-btn span {
-            display: block;
-            width: 25px;
-            height: 3px;
-            background: var(--soft-white);
-            transition: all 0.3s ease;
-        }
-
-        /* Responsive Design */
         @media (max-width: 768px) {
-            .mobile-menu-btn {
-                display: flex;
-            }
-
+            .mobile-menu-btn { display: flex; }
             .nav-links {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                height: 100vh;
-                width: 70%;
-                background: rgba(10, 10, 10, 0.98);
-                flex-direction: column;
-                padding: 5rem 2rem;
-                transition: right 0.4s ease;
-                gap: 2rem;
+                position: fixed; top: 0; right: -100%; height: 100vh; width: 70%;
+                background: rgba(10,10,10,0.98); flex-direction: column;
+                padding: 5rem 2rem; transition: right 0.4s ease; gap: 2rem; z-index: 1000;
             }
-
-            .nav-links.active {
-                right: 0;
-            }
-
-            .business-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .gallery-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .work-pay-system,
-            .empowerment-message {
-                padding: 2rem;
-            }
-
-            .contact-info {
-                flex-direction: column;
-                gap: 2rem;
-            }
-
-            .section {
-                padding: 4rem 5%;
-            }
+            .nav-links.active { right: 0; }
+            .business-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .work-pay-system, .empowerment-message { padding: 2rem; }
+            .contact-info { flex-direction: column; gap: 2rem; }
+            .section { padding: 4rem 5%; }
+            .app-card-info { padding: 2rem; }
+            .contact-section { padding: 3rem 2rem; }
         }
     </style>
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <nav>
-            <div class="logo-text">AMIN MLM</div>
-            <div class="mobile-menu-btn" onclick="toggleMenu()">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home" onclick="closeMenu()">Home</a></li>
-                <li><a href="#businesses" onclick="closeMenu()">Our Businesses</a></li>
-                <li><a href="#motors" onclick="closeMenu()">Motors</a></li>
-                <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-background"></div>
-        <div class="hero-content">
-            <h1>AMIN MLM TRADING ENT</h1>
-            <p class="hero-subtitle">Empowering Lives Through Trading Education, Technology & Mobility Solutions</p>
-            <div class="cta-group">
-                <a href="#businesses" class="cta-btn cta-primary">Explore Our Businesses</a>
-                <a href="#contact" class="cta-btn cta-secondary">Get In Touch</a>
+<!-- ── HEADER ───────────────────────────────────────────────────── -->
+<header>
+    <nav>
+        <div class="logo-text">AMIN MLM</div>
+        <div class="mobile-menu-btn" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home"       onclick="closeMenu()">Home</a></li>
+            <li><a href="#businesses" onclick="closeMenu()">Our Businesses</a></li>
+            <li><a href="#software"   onclick="closeMenu()">Software</a></li>
+            <li><a href="#motors"     onclick="closeMenu()">Motors</a></li>
+            <li><a href="#contact"    onclick="closeMenu()">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- ── HERO ─────────────────────────────────────────────────────── -->
+<section id="home" class="hero">
+    <div class="hero-background"></div>
+    <div class="hero-content">
+        <h1>AMIN MLM TRADING ENT</h1>
+        <p class="hero-subtitle">Empowering Lives Through Trading Education, Technology & Mobility Solutions</p>
+        <div class="cta-group">
+            <a href="#businesses" class="cta-btn cta-primary">Explore Our Businesses</a>
+            <a href="#contact"    class="cta-btn cta-secondary">Get In Touch</a>
+        </div>
+    </div>
+    <div class="scroll-indicator"></div>
+</section>
+
+<!-- ── BUSINESSES ────────────────────────────────────────────────── -->
+<section id="businesses" class="section">
+    <div class="section-header">
+        <h2 class="section-title">Our Group of Companies</h2>
+        <p class="section-description">A diversified portfolio of businesses focused on financial empowerment, technology and mobility solutions</p>
+    </div>
+    <div class="business-grid">
+        <div class="business-card">
+            <div class="business-icon">📈</div>
+            <h3>Wolf FX Trading Academy</h3>
+            <p>Empowering young minds to master the forex market and transform their financial futures. Learn from experienced traders and develop the skills to become a professional forex trader.</p>
+            <a href="https://www.wolffxtradingacademy.com" target="_blank" class="business-link">Visit Academy →</a>
+        </div>
+        <div class="business-card">
+            <div class="business-icon">🤖</div>
+            <h3>AI Trading Bot</h3>
+            <p>Advanced automated trading solution that works while you learn. Subscribe to our intelligent trading bot and enhance your skills with real-time market execution and consistent results.</p>
+            <a href="#contact" class="business-link">Learn More →</a>
+        </div>
+        <div class="business-card">
+            <div class="business-icon">💻</div>
+            <h3>Amin Software Solutions</h3>
+            <p>Purpose-built apps designed for Ghanaian businesses — from landlords managing rentals to shop owners tracking inventory. Real tools solving real local problems.</p>
+            <a href="#software" class="business-link">View Our Apps →</a>
+        </div>
+        <div class="business-card">
+            <div class="business-icon">🛺</div>
+            <h3>Amin Motors & Accessories</h3>
+            <p>Your trusted source for genuine TVS Pragya tricycles and original accessories. Empowering youth through our flexible Work and Pay system to own their financial freedom.</p>
+            <a href="#motors" class="business-link">View Inventory →</a>
+        </div>
+    </div>
+</section>
+
+<!-- ── SOFTWARE SOLUTIONS ─────────────────────────────────────────── -->
+<section id="software" class="software-section">
+    <div class="software-inner">
+        <div class="software-eyebrow">Software Solutions</div>
+        <h2 class="software-title">Apps Built for <br><span>Ghanaian Business</span></h2>
+        <p class="software-lead">
+            We don't just use technology — we build it. Every app in our portfolio was born from a real business problem, 
+            designed from the ground up for how businesses actually operate in Ghana.
+        </p>
+
+        <div class="app-cards">
+
+            <!-- ── RENTLEDGER ─────────────────────────── -->
+            <div class="app-card app-rl">
+                <div class="app-card-visual">
+                    <div class="app-mockup">
+                        <div class="mockup-window">
+                            <div class="mockup-bar" style="background:#0d1117;">
+                                <div class="mockup-dot" style="background:#ef4444;"></div>
+                                <div class="mockup-dot" style="background:#f59e0b;"></div>
+                                <div class="mockup-dot" style="background:#22c55e;"></div>
+                                <span class="mockup-title">🏠 RentLedger</span>
+                            </div>
+                            <div class="mockup-body" style="background:#161b22;">
+                                <div class="mock-row-flex">
+                                    <div class="mock-mini-card">
+                                        <div>Tenants</div>
+                                        <div class="mock-mini-val" style="color:#22c55e;">24</div>
+                                    </div>
+                                    <div class="mock-mini-card">
+                                        <div>This Month</div>
+                                        <div class="mock-mini-val" style="color:#22c55e;">GH₵4,800</div>
+                                    </div>
+                                </div>
+                                <div class="mock-stat-row">
+                                    <span class="mock-stat-label">KWAME MENSAH</span>
+                                    <span class="mock-tag" style="background:#ef444422;color:#ef4444;border:1px solid #ef444444;">12d left</span>
+                                </div>
+                                <div class="mock-bar-wrap">
+                                    <div class="mock-bar-track"><div class="mock-bar-fill" style="width:88%;background:#22c55e;"></div></div>
+                                </div>
+                                <div class="mock-stat-row">
+                                    <span class="mock-stat-label">ABENA OWUSU</span>
+                                    <span class="mock-tag" style="background:#22c55e22;color:#22c55e;border:1px solid #22c55e44;">45d left</span>
+                                </div>
+                                <div class="mock-receipt">
+                                    <div class="mock-receipt-row"><span class="mock-receipt-key">PAID</span><span class="mock-receipt-val" style="color:#22c55e;">GH₵600.00</span></div>
+                                    <div class="mock-receipt-row"><span class="mock-receipt-key">MOMO TXN</span><span class="mock-receipt-val">AB7823901</span></div>
+                                    <div class="mock-receipt-row"><span class="mock-receipt-key">VALID TO</span><span class="mock-receipt-val">Mar 2026</span></div>
+                                </div>
+                                <div class="mock-btn" style="background:#22c55e22;color:#22c55e;border:1px solid #22c55e44;">📄 Generate Agreement</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="app-card-info">
+                    <div class="app-badge badge-rl">🏠 Property Management</div>
+                    <h3 class="app-name" style="color:#22c55e;">RentLedger</h3>
+                    <p class="app-tagline">LANDLORD RENT MANAGEMENT SYSTEM</p>
+                    <p class="app-desc">
+                        The complete digital solution for Ghanaian landlords. RentLedger replaces paper receipts, 
+                        WhatsApp reminders and missed payments with a single elegant dashboard. 
+                        Track every tenant, property, room and payment in one place — from 
+                        a single room to an entire compound house.
+                    </p>
+                    <div class="app-features">
+                        <div class="app-feature">
+                            <div class="app-feature-dot" style="background:#22c55e;"></div>
+                            <span>Tenant & room management with expiry alerts up to 90 days in advance</span>
+                        </div>
+                        <div class="app-feature">
+                            <div class="app-feature-dot" style="background:#22c55e;"></div>
+                            <span>MoMo payment tracking with transaction IDs and reference verification</span>
+                        </div>
+                        <div class="app-feature">
+                            <div class="app-feature-dot" style="background:#22c55e;"></div>
+                            <span>Auto-generates legal rental agreements by property type — shop, apartment, office, room</span>
+                        </div>
+                        <div class="app-feature">
+                            <div class="app-feature-dot" style="background:#22c55e;"></div>
+                            <span>Share receipts and agreements directly via WhatsApp or email to tenant's contact</span>
+                        </div>
+                        <div class="app-feature">
+                            <div class="app-feature-dot" style="background:#22c55e;"></div>
+                            <span>Works offline — syncs to cloud the moment internet returns</span>
+                        </div>
+                    </div>
+                    <a href="#contact" class="app-cta cta-rl">Request Access →</a>
+                </div>
+            </div>
+
+            <!-- ── STOREPOS ────────────────────────────── -->
+            <div class="app-card app-sp reverse">
+                <div class="app-card-visual">
+                    <div class="app-mockup">
+                        <div class="mockup-window">
+                            <div class="mockup-bar" style="background:#0d1117;">
+                                <div class="mockup-dot" style="background:#ef4444;"></div>
+                                <div class="mockup-dot" style="background:#f59e0b;"></div>
+                                <div class="mockup-dot" style="background:#3b82f6;"></div>
+                                <span class="mockup-title">🛒 StorePOS</span>
+                            </div>
+                            <div class="mockup-body" style="background:#161b22;">
+                                <div class="mock-row-flex">
+                                    <div class="mock-mini-card">
+                                        <div>Today's Sales</div>
+                                        <div class="mock-mini-val" style="color:#3b82f6;">GH₵1,240</div>
+                                    </div>
+                                    <div class="mock-mini-card">
+                                        <div>Items Sold</div>
+                                        <div class="mock-mini-val" style="color:#3b82f6;">38</div>
+                                    </div>
+                                </div>
+                                <div class="mock-list-item">
+                                    <span class="mock-list-left">MILO 400G</span>
+                                    <span class="mock-list-right" style="color:#3b82f6;">GH₵22.00 × 4</span>
+                                </div>
+                                <div class="mock-list-item">
+                                    <span class="mock-list-left">RICE 5KG</span>
+                                    <span class="mock-list-right" style="color:#3b82f6;">GH₵85.00 × 2</span>
+                                </div>
+                                <div class="mock-list-item">
+                                    <span class="mock-list-left">COOKING OIL 1L</span>
+                                    <span class="mock-list-right" style="color:#f59e0b;">⚠ Low Stock: 3</span>
+                                </div>
+                                <div class="mock-stat-row" style="margin-top:8px;">
+                                    <span class="mock-stat-label">TOTAL</span>
+                                    <span class="mock-stat-val" style="color:#3b82f6;">GH₵ 258.00</span>
+                                </div>
+                                <div class="mock-btn" style="background:#3b82f622;color:#3b82f6;border:1px solid #3b82f644;">💳 Complete Sale</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="app-card-info">
+                    <div class="app-badge badge-sp">🛒 Point of Sale</div>
+                    <h3 class="app-name" style="color:#3b82f6;">StorePOS</h3>
+                    <p class="app-tagline">INTELLIGENT RETAIL MANAGEMENT</p>
+                    <p class="app-desc">
+                        A full point-of-sale and inventory system designed for Ghana's shops, 
+                        supermarkets and provision stores. From recording sales and tracking stock 
+                        to generating daily reports and flagging low-inventory items before you run out — 
+                        StorePOS runs your shop smarter, whether you have one attendant or a team.
+                    </p>
+                    <div class="app-features">
+                        <div class="app-feature">
+                            <div class="app-feature-dot" style="background:#3b82f6;"></div>
+                            <span>Fast sale recording with product search, quantities and auto-price calculation</span>
+                        </div>
+                        <div class="app-feature">
+                            <div class="app-feature-dot" style="background:#3b82f6;"></div>
+                            <span>Real-time inventory tracking with low-stock alerts and reorder flags</span>
+                        </div>
+                        <div class="app-feature">
+                            <div class="app-feature-dot" style="background:#3b82f6;"></div>
+                            <span>Daily, weekly and monthly revenue reports with profit margin analysis</span>
+                        </div>
+                        <div class="app-feature">
+                            <div class="app-feature-dot" style="background:#3b82f6;"></div>
+                            <span>Multi-attendant support — each staff member has their own login and sales record</span>
+                        </div>
+                        <div class="app-feature">
+                            <div class="app-feature-dot" style="background:#3b82f6;"></div>
+                            <span>Syncs across devices in real time — monitor your shop from anywhere</span>
+                        </div>
+                    </div>
+                    <a href="#contact" class="app-cta cta-sp">Request Access →</a>
+                </div>
+            </div>
+
+            <!-- ── FLEETSALES ──────────────────────────── -->
+            <div class="app-card app-fs">
+                <div class="app-card-visual">
+                    <div class="app-mockup">
+                        <div class="mockup-window">
+                            <div class="mockup-bar" style="background:#0d1117;">
+                                <div class="mockup-dot" style="background:#ef4444;"></div>
+                                <div class="mockup-dot" style="background:#f59e0b;"></div>
+                                <div class="mockup-dot" style="background:#f59e0b;"></div>
+                                <span class="mockup-title">🚛 FleetSales</span>
+                            </div>
+                            <div class="mockup-body" style="background:#161b22;">
+                                <div class="mock-row-flex">
+                                    <div class="mock-mini-card">
+                                        <div>Active Fleet</div>
+                                        <div class="mock-mini-val" style="color:#f59e0b;">12</div>
+                                    </div>
+                                    <div class="mock-mini-card">
+                                        <div>Month Revenue</div>
+                                        <div class="mock-mini-val" style="color:#f59e0b;">GH₵8,400</div>
+                                    </div>
+                                </div>
+                                <div class="mock-list-item">
+                                    <span class="mock-list-left">GH-0234-21 · KOFI A.</span>
+                                    <span class="mock-tag" style="background:#22c55e22;color:#22c55e;border:1px solid #22c55e44;">ON ROUTE</span>
+                                </div>
+                                <div class="mock-list-item">
+                                    <span class="mock-list-left">GH-0589-21 · YUSIF M.</span>
+                                    <span class="mock-tag" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b44;">PAYMENT DUE</span>
+                                </div>
+                                <div class="mock-list-item">
+                                    <span class="mock-list-left">GH-0112-21 · AMA S.</span>
+                                    <span class="mock-tag" style="background:#3b82f622;color:#3b82f6;border:1px solid #3b82f644;">WORK & PAY</span>
+                                </div>
+                                <div class="mock-stat-row" style="margin-top:8px;">
+                                    <span class="mock-stat-label">COLLECTED TODAY</span>
+                                    <span class="mock-stat-val" style="color:#f59e0b;">GH₵ 1,200</span>
+                                </div>
+                                <div class="mock-btn" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b44;">📋 Record Payment</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="app-card-info">
+                    <div class="app-badge badge-fs">🚛 Fleet & Sales</div>
+                    <h3 class="app-name" style="color:#f59e0b;">FleetSales</h3>
+                    <p class="app-tagline">FLEET MANAGEMENT & WORK-AND-PAY TRACKING</p>
+                    <p class="app-desc">
+                        Built specifically for tricycle and vehicle dealers running Work-and-Pay programmes. 
+                        FleetSales tracks every vehicle, every rider and every payment schedule so nothing 
+                        falls through the cracks. Know who's paid, who's overdue and what your entire 
+                        fleet earned this month — all from your phone.
+                    </p>
+                    <div class="app-features">
+                        <div class="app-feature">
+                            <div class="app-feature-dot" style="background:#f59e0b;"></div>
+                            <span>Vehicle and rider management with individual payment schedules and balance tracking</span>
+                        </div>
+                        <div class="app-feature">
+                            <div class="app-feature-dot" style="background:#f59e0b;"></div>
+                            <span>Work-and-Pay installment tracking — flag overdue payers automatically</span>
+                        </div>
+                        <div class="app-feature">
+                            <div class="app-feature-dot" style="background:#f59e0b;"></div>
+                            <span>Daily collection records with MoMo payment verification and transaction IDs</span>
+                        </div>
+                        <div class="app-feature">
+                            <div class="app-feature-dot" style="background:#f59e0b;"></div>
+                            <span>Fleet revenue reports — see total collections, outstanding balances and completion rates</span>
+                        </div>
+                        <div class="app-feature">
+                            <div class="app-feature-dot" style="background:#f59e0b;"></div>
+                            <span>Multi-user access — agents and managers see only what they need</span>
+                        </div>
+                    </div>
+                    <a href="#contact" class="app-cta cta-fs">Request Access →</a>
+                </div>
+            </div>
+
+        </div><!-- /app-cards -->
+
+        <!-- More coming strip -->
+        <div class="more-coming">
+            <h4>🔨 More Apps in Development</h4>
+            <p>We continuously build solutions for Ghanaian businesses. If you have a business problem that needs a digital solution, reach out — we may already be building it.</p>
+            <div class="coming-pills">
+                <span class="coming-pill">School Fees Tracker</span>
+                <span class="coming-pill">Poultry Farm Manager</span>
+                <span class="coming-pill">Church Finance App</span>
+                <span class="coming-pill">Market Trader POS</span>
+                <span class="coming-pill">Susu Collector App</span>
             </div>
         </div>
-        <div class="scroll-indicator"></div>
-    </section>
+    </div>
+</section>
 
-    <!-- Businesses Section -->
-    <section id="businesses" class="section">
-        <div class="section-header">
-            <h2 class="section-title">Our Group of Companies</h2>
-            <p class="section-description">A diversified portfolio of businesses focused on financial empowerment and mobility solutions</p>
-        </div>
-
-        <div class="business-grid">
-            <!-- Wolf FX Trading Academy -->
-            <div class="business-card">
-                <div class="business-icon">📈</div>
-                <h3>Wolf FX Trading Academy</h3>
-                <p>Empowering young minds to master the forex market and transform their financial futures. Learn from experienced traders and develop the skills to become a professional forex trader.</p>
-                <a href="https://www.wolffxtradingacademy.com" target="_blank" class="business-link">
-                    Visit Academy →
-                </a>
-            </div>
-
-            <!-- Trading Bot -->
-            <div class="business-card">
-                <div class="business-icon">🤖</div>
-                <h3>AI Trading Bot</h3>
-                <p>Advanced automated trading solution that works while you learn. Subscribe to our intelligent trading bot and enhance your skills with real-time market execution and consistent results.</p>
-                <a href="#contact" class="business-link">
-                    Learn More →
-                </a>
-            </div>
-
-            <!-- Amin Motors -->
-            <div class="business-card">
-                <div class="business-icon">🛺</div>
-                <h3>Amin Motors & Accessories</h3>
-                <p>Your trusted source for genuine TVS Pragya tricycles and original accessories. Empowering youth through our flexible Work and Pay system to own their financial freedom.</p>
-                <a href="#motors" class="business-link">
-                    View Inventory →
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Motors Detailed Section -->
-    <section id="motors" class="motors-detailed">
+<!-- ── MOTORS ─────────────────────────────────────────────────────── -->
+<section id="motors" class="motors-detailed">
+    <div style="max-width:1400px;margin:0 auto;">
         <div class="motors-hero">
-            <img src="/mnt/user-data/uploads/AMIN_MOTORS_LOGO.png" alt="Amin Motors and Accessories" class="motors-logo">
             <h2 class="section-title">AMIN MOTORS & ACCESSORIES</h2>
             <p class="section-description">Your One-Stop Shop for Genuine TVS Pragya and Its Original Accessories</p>
         </div>
 
-        <!-- Empowerment Message -->
         <div class="empowerment-message">
             <h3>🌟 Empowering Youth, Building Futures 🌟</h3>
-            <p>
-                At Amin Motors & Accessories, we believe that <span class="highlight-text">every young person deserves a chance at financial independence</span>. 
-                Our TVS Pragya tricycles aren't just vehicles – they're <span class="highlight-text">vehicles of opportunity</span>, 
-                pathways to entrepreneurship, and keys to unlocking a brighter future.
-            </p>
-            <p style="margin-top: 1.5rem;">
-                Through our innovative <span class="highlight-text">WORK AND PAY SYSTEM</span>, we make it possible for ambitious youth 
-                to own their own Pragya without the burden of upfront costs. Start earning today, pay as you work, 
-                and build your business empire one ride at a time!
-            </p>
-            <p style="margin-top: 1.5rem; font-size: 1.3rem; color: var(--accent-gold); font-weight: 700;">
-                Your Journey to Financial Freedom Starts Here! 🚀
-            </p>
+            <p>At Amin Motors & Accessories, we believe that <span class="highlight-text">every young person deserves a chance at financial independence</span>. Our TVS Pragya tricycles aren't just vehicles – they're <span class="highlight-text">vehicles of opportunity</span>, pathways to entrepreneurship, and keys to unlocking a brighter future.</p>
+            <p style="margin-top:1.5rem;">Through our innovative <span class="highlight-text">WORK AND PAY SYSTEM</span>, we make it possible for ambitious youth to own their own Pragya without the burden of upfront costs. Start earning today, pay as you work, and build your business empire one ride at a time!</p>
+            <p style="margin-top:1.5rem;font-size:1.3rem;color:var(--accent-gold);font-weight:700;">Your Journey to Financial Freedom Starts Here! 🚀</p>
         </div>
 
-        <!-- Vehicle Gallery -->
         <div class="vehicle-gallery">
-            <h2 class="section-title" style="text-align: center; margin-bottom: 1rem;">Our TVS Pragya Collection</h2>
-            <p class="section-description" style="text-align: center; margin-bottom: 3rem;">Genuine TVS Pragya Tricycles - Built for Durability, Designed for Success</p>
-            
+            <h2 class="section-title" style="text-align:center;margin-bottom:1rem;">Our TVS Pragya Collection</h2>
+            <p class="section-description" style="text-align:center;margin-bottom:3rem;">Genuine TVS Pragya Tricycles – Built for Durability, Designed for Success</p>
             <div class="gallery-grid">
                 <div class="gallery-item">
-                    <img src="/mnt/user-data/uploads/TVS.jpg" alt="TVS Pragya - Yellow Model">
+                    <img src="/mnt/user-data/uploads/TVS.jpg" alt="TVS Pragya Classic Yellow">
                     <div class="gallery-overlay">
-                        <h4>TVS Pragya - Classic Yellow</h4>
+                        <h4>TVS Pragya – Classic Yellow</h4>
                         <p>Iconic design with superior fuel efficiency and reliability</p>
                     </div>
                 </div>
                 <div class="gallery-item">
-                    <img src="/mnt/user-data/uploads/TVS2.jpg" alt="TVS Pragya - Premium Model">
+                    <img src="/mnt/user-data/uploads/TVS2.jpg" alt="TVS Pragya Premium">
                     <div class="gallery-overlay">
-                        <h4>TVS Pragya - Premium Series</h4>
+                        <h4>TVS Pragya – Premium Series</h4>
                         <p>Enhanced comfort and modern features for optimal performance</p>
                     </div>
                 </div>
                 <div class="gallery-item">
-                    <img src="/mnt/user-data/uploads/TVS3.jpg" alt="TVS Pragya - Green & Yellow">
+                    <img src="/mnt/user-data/uploads/TVS3.jpg" alt="TVS Pragya Dual Tone">
                     <div class="gallery-overlay">
-                        <h4>TVS Pragya - Dual Tone</h4>
-                        <p>Stand out with style while maximizing your earning potential</p>
+                        <h4>TVS Pragya – Dual Tone</h4>
+                        <p>Stand out with style while maximising your earning potential</p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Work and Pay System -->
         <div class="work-pay-system">
-            <h3 class="work-pay-title">💼 Work and Pay System - Your Path to Ownership 💼</h3>
-            <p style="text-align: center; font-size: 1.2rem; color: var(--soft-white); max-width: 800px; margin: 0 auto 2rem;">
-                We understand that starting a business can be challenging. That's why we've created a flexible payment plan that grows with you!
-            </p>
-            
+            <h3 class="work-pay-title">💼 Work and Pay System – Your Path to Ownership 💼</h3>
+            <p style="text-align:center;font-size:1.1rem;color:var(--soft-white);max-width:800px;margin:0 auto 2rem;">We understand that starting a business can be challenging. That's why we've created a flexible payment plan that grows with you!</p>
             <div class="work-pay-content">
                 <div class="work-pay-step">
                     <div class="step-number">01</div>
@@ -957,173 +988,105 @@
                 <div class="work-pay-step">
                     <div class="step-number">04</div>
                     <h4>Own It Fully</h4>
-                    <p>Complete your payments and own your Pragya outright - your ticket to financial independence!</p>
+                    <p>Complete your payments and own your Pragya outright – your ticket to financial independence!</p>
                 </div>
             </div>
-
-            <div style="text-align: center; margin-top: 3rem;">
-                <a href="#contact" class="cta-btn cta-primary" style="font-size: 1.2rem; padding: 1.5rem 3rem;">
-                    Start Your Ownership Journey Today!
-                </a>
+            <div style="text-align:center;margin-top:3rem;">
+                <a href="#contact" class="cta-btn cta-primary" style="font-size:1.1rem;padding:1.3rem 2.8rem;">Start Your Ownership Journey Today!</a>
             </div>
         </div>
 
-        <!-- Features Section -->
         <div class="features-section">
-            <h2 class="section-title" style="text-align: center;">Why Choose TVS Pragya?</h2>
+            <h2 class="section-title" style="text-align:center;">Why Choose TVS Pragya?</h2>
             <div class="features-grid">
-                <div class="feature-card">
-                    <span class="feature-icon">⚡</span>
-                    <h4>Fuel Efficient</h4>
-                    <p>Superior mileage means more profit on every trip</p>
-                </div>
-                <div class="feature-card">
-                    <span class="feature-icon">🛡️</span>
-                    <h4>Built to Last</h4>
-                    <p>Legendary TVS durability and low maintenance costs</p>
-                </div>
-                <div class="feature-card">
-                    <span class="feature-icon">💰</span>
-                    <h4>High Earning Potential</h4>
-                    <p>Maximize your daily income with reliable performance</p>
-                </div>
-                <div class="feature-card">
-                    <span class="feature-icon">🔧</span>
-                    <h4>Easy Maintenance</h4>
-                    <p>Simple repairs and readily available spare parts</p>
-                </div>
+                <div class="feature-card"><span class="feature-icon">⚡</span><h4>Fuel Efficient</h4><p>Superior mileage means more profit on every trip</p></div>
+                <div class="feature-card"><span class="feature-icon">🛡️</span><h4>Built to Last</h4><p>Legendary TVS durability and low maintenance costs</p></div>
+                <div class="feature-card"><span class="feature-icon">💰</span><h4>High Earning Potential</h4><p>Maximise your daily income with reliable performance</p></div>
+                <div class="feature-card"><span class="feature-icon">🔧</span><h4>Easy Maintenance</h4><p>Simple repairs and readily available spare parts</p></div>
             </div>
         </div>
 
-        <!-- Parts & Accessories -->
         <div class="parts-section">
-            <h2 class="section-title" style="text-align: center; margin-bottom: 1rem;">Original Parts & Accessories</h2>
-            <p class="section-description" style="text-align: center; margin-bottom: 3rem;">Keep your Pragya running at peak performance with genuine TVS parts</p>
-            
+            <h2 class="section-title" style="text-align:center;margin-bottom:1rem;">Original Parts & Accessories</h2>
+            <p class="section-description" style="text-align:center;margin-bottom:3rem;">Keep your Pragya running at peak performance with genuine TVS parts</p>
             <div class="parts-grid">
-                <div class="part-item">
-                    <span>🔩</span>
-                    <p>Engine Parts</p>
-                </div>
-                <div class="part-item">
-                    <span>🛞</span>
-                    <p>Tires & Wheels</p>
-                </div>
-                <div class="part-item">
-                    <span>🔋</span>
-                    <p>Batteries</p>
-                </div>
-                <div class="part-item">
-                    <span>💡</span>
-                    <p>Lights & Indicators</p>
-                </div>
-                <div class="part-item">
-                    <span>🎨</span>
-                    <p>Body Panels</p>
-                </div>
-                <div class="part-item">
-                    <span>🪑</span>
-                    <p>Seats & Upholstery</p>
-                </div>
-                <div class="part-item">
-                    <span>🔊</span>
-                    <p>Horns & Mirrors</p>
-                </div>
-                <div class="part-item">
-                    <span>⚙️</span>
-                    <p>Transmission Parts</p>
-                </div>
+                <div class="part-item"><span>🔩</span><p>Engine Parts</p></div>
+                <div class="part-item"><span>🛞</span><p>Tires & Wheels</p></div>
+                <div class="part-item"><span>🔋</span><p>Batteries</p></div>
+                <div class="part-item"><span>💡</span><p>Lights & Indicators</p></div>
+                <div class="part-item"><span>🎨</span><p>Body Panels</p></div>
+                <div class="part-item"><span>🪑</span><p>Seats & Upholstery</p></div>
+                <div class="part-item"><span>🔊</span><p>Horns & Mirrors</p></div>
+                <div class="part-item"><span>⚙️</span><p>Transmission Parts</p></div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="section">
-        <div class="contact-section">
-            <h2 class="contact-title">Ready to Start Your Journey?</h2>
-            <p class="section-description">
-                Whether you want to learn forex trading, use our AI trading bot, or own your TVS Pragya through our Work and Pay system – we're here to help you succeed!
-            </p>
-            
-            <div class="contact-info">
-                <div class="contact-item">
-                    <div class="contact-icon">📱</div>
-                    <a href="tel:0243911216" class="contact-link">0243911216</a>
-                </div>
-                <div class="contact-item">
-                    <div class="contact-icon">📞</div>
-                    <a href="tel:0505027255" class="contact-link">0505027255</a>
-                </div>
+<!-- ── CONTACT ────────────────────────────────────────────────────── -->
+<section id="contact" class="section">
+    <div class="contact-section">
+        <h2 class="contact-title">Ready to Start Your Journey?</h2>
+        <p class="section-description">Whether you want to learn forex trading, use our AI trading bot, access one of our business apps, or own your TVS Pragya through our Work and Pay system – we're here to help you succeed!</p>
+        <div class="contact-info">
+            <div class="contact-item">
+                <div class="contact-icon">📱</div>
+                <a href="tel:0243911216" class="contact-link">0243911216</a>
             </div>
-
-            <div style="margin-top: 3rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-                <a href="https://www.wolffxtradingacademy.com" target="_blank" class="cta-btn cta-secondary">Visit Trading Academy</a>
-                <a href="tel:0243911216" class="cta-btn cta-primary">Call Us Now</a>
+            <div class="contact-item">
+                <div class="contact-icon">📞</div>
+                <a href="tel:0505027255" class="contact-link">0505027255</a>
             </div>
         </div>
-    </section>
+        <div style="margin-top:3rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+            <a href="https://www.wolffxtradingacademy.com" target="_blank" class="cta-btn cta-secondary">Visit Trading Academy</a>
+            <a href="tel:0243911216" class="cta-btn cta-primary">Call Us Now</a>
+        </div>
+    </div>
+</section>
 
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 AMIN MLM TRADING ENT. All rights reserved.</p>
-        <p style="margin-top: 0.5rem;">Wolf FX Trading Academy | AI Trading Bot | Amin Motors & Accessories</p>
-        <p style="margin-top: 1rem; color: var(--primary-orange);">Empowering Youth • Building Futures • Creating Opportunities</p>
-    </footer>
+<!-- ── FOOTER ─────────────────────────────────────────────────────── -->
+<footer>
+    <p>&copy; 2026 AMIN MLM TRADING ENT. All rights reserved.</p>
+    <p style="margin-top:0.5rem;">Wolf FX Trading Academy &nbsp;·&nbsp; AI Trading Bot &nbsp;·&nbsp; Amin Software Solutions &nbsp;·&nbsp; Amin Motors & Accessories</p>
+    <p style="margin-top:1rem;color:var(--primary-orange);">Empowering Youth &nbsp;•&nbsp; Building Futures &nbsp;•&nbsp; Creating Opportunities</p>
+</footer>
 
-    <script>
-        // Mobile menu toggle
-        function toggleMenu() {
-            const navLinks = document.getElementById('navLinks');
-            navLinks.classList.toggle('active');
-        }
+<script>
+    function toggleMenu(){
+        document.getElementById('navLinks').classList.toggle('active');
+    }
+    function closeMenu(){
+        document.getElementById('navLinks').classList.remove('active');
+    }
 
-        function closeMenu() {
-            const navLinks = document.getElementById('navLinks');
-            navLinks.classList.remove('active');
-        }
-
-        // Smooth scrolling
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            e.preventDefault();
+            const t = document.querySelector(a.getAttribute('href'));
+            if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
         });
+    });
 
-        // Intersection Observer for scroll animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-
-        // Observe elements
-        document.querySelectorAll('.business-card, .feature-card, .gallery-item, .part-item').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(30px)';
-            el.style.transition = 'all 0.6s ease-out';
-            observer.observe(el);
+    // Scroll-reveal
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting){
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
         });
+    }, {threshold: 0.08, rootMargin: '0px 0px -40px 0px'});
 
-        // Add stagger effect to gallery items
-        const galleryItems = document.querySelectorAll('.gallery-item');
-        galleryItems.forEach((item, index) => {
-            item.style.transitionDelay = `${index * 0.1}s`;
-        });
-    </script>
+    document.querySelectorAll(
+        '.business-card, .feature-card, .gallery-item, .part-item, .app-card, .more-coming'
+    ).forEach((el, i) => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = `all 0.7s ease-out ${i % 3 * 0.1}s`;
+        observer.observe(el);
+    });
+</script>
 </body>
 </html>
